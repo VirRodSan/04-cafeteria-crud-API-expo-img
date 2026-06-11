@@ -5,7 +5,9 @@ import { globalStyles } from "../../styles/globalStyles"
 import {
   obtenerIdCategoria,
   obtenerNombreCategoria,
+  obtenerImagenCategoria,
 } from "../../utils/normalizadores"
+import SelectorImagenCategoria from "./SelectorImagenCategoria"
 
 // Formulario para editar una categoria existente. Solo se muestra en modo edicion.
 export default function ModificarCategoria({
@@ -17,6 +19,9 @@ export default function ModificarCategoria({
   const idCategoria = obtenerIdCategoria(categoria)
   const [nombreCategoria, setNombreCategoria] = useState(
     obtenerNombreCategoria(categoria)
+  )
+  const [imagenCategoria, setImagenCategoria] = useState(
+    obtenerImagenCategoria(categoria)
   )
   const [guardando, setGuardando] = useState(false)
 
@@ -32,6 +37,7 @@ export default function ModificarCategoria({
       const datosCategoria = await modificarCategoria(idCategoria, {
         nombre,
         orden: categoria.orden,
+        imagen: imagenCategoria
       })
 
       setCategorias((categoriasActuales) =>
@@ -42,7 +48,8 @@ export default function ModificarCategoria({
                 id: obtenerIdCategoria(datosCategoria) ?? idCategoria,
                 nombre:
                   obtenerNombreCategoria(datosCategoria) || nombre,
-                orden: datosCategoria.orden ?? cat.orden,
+                imagen: obtenerImagenCategoria(datosCategoria) || imagenCategoria,
+                orden: datosCategoria.orden ?? cat.orden
               }
             : cat
         )
@@ -67,7 +74,10 @@ export default function ModificarCategoria({
         placeholder="Nombre de categoría"
         placeholderTextColor="#777"
       />
-
+      <SelectorImagenCategoria
+        imagen={imagenCategoria}
+        onCambiarImagen={setImagenCategoria}
+      />
       <View style={styles.botones}>
         <Pressable
           style={globalStyles.boton}

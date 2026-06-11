@@ -1,5 +1,6 @@
 import { View, Text, Pressable, StyleSheet, Linking } from "react-native"
 import { colors } from "../../styles/colors"
+import MapaCafeteria from "./MapaCafeteria"
 
 export default function Footer() {
   const abrirWeb = () => {
@@ -13,6 +14,7 @@ export default function Footer() {
       </Pressable>
 
       <Text style={styles.direccion}>123 Free Code Camp Drive</Text>
+      <MapaCafeteria />
     </View>
   )
 }

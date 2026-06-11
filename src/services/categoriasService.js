@@ -13,7 +13,10 @@ export async function obtenerCategorias() {
 }
 
 // Crea una categoria nueva en la API.
-export async function crearCategoria(nombre) {
+export async function crearCategoria(categoria) {
+  const nombre = typeof categoria === "string" ? categoria : categoria.nombre
+  const imagen = typeof categoria === "string" ? "" : categoria.imagen
+
   const respuesta = await fetch(API_CATEGORIAS, {
     method: "POST",
     headers: {
@@ -22,6 +25,7 @@ export async function crearCategoria(nombre) {
     body: JSON.stringify({
       usuario_id: USUARIO_ID,
       nombre,
+      imagen
     }),
   })
 
@@ -44,6 +48,7 @@ export async function modificarCategoria(idCategoria, categoria) {
       usuario_id: USUARIO_ID,
       nombre: categoria.nombre,
       orden: categoria.orden,
+      imagen: categoria.imagen
     }),
   })
 

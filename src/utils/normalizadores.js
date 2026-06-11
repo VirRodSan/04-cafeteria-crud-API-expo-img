@@ -9,6 +9,14 @@ export const obtenerIdCategoria = (categoria = {}) =>
 export const obtenerNombreCategoria = (categoria = {}) =>
   categoria.nombre ?? categoria.nameCategoria ?? ""
 
+// Devuelve la imagen de una categoria usando los nombres de campo aceptados.
+export const obtenerImagenCategoria = (categoria = {}) =>
+  categoria.imagen ??
+  categoria.imagen_url ??
+  categoria.image ??
+  categoria.foto ??
+  ""
+
 // Devuelve el identificador de un producto aunque la API cambie el nombre del campo.
 export const obtenerIdProducto = (producto = {}) =>
   producto.id ??
